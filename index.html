@@ -8,161 +8,174 @@
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#f5f5f3;color:#1a1a1a;font-size:14px;min-height:100vh}
 a{color:inherit;text-decoration:none}
-.topbar{background:#fff;border-bottom:1px solid #e5e5e3;padding:0 24px;display:flex;align-items:center;gap:16px;height:52px;position:sticky;top:0;z-index:100}
-.logo{font-size:15px;font-weight:600;letter-spacing:-0.3px}
+.topbar{background:#fff;border-bottom:1px solid #e5e5e3;padding:0 20px;display:flex;align-items:center;gap:12px;height:50px;position:sticky;top:0;z-index:200}
+.logo{font-size:14px;font-weight:600;letter-spacing:-0.3px}
 .logo span{color:#c0392b}
 .sync-status{margin-left:auto;font-size:12px;color:#888;display:flex;align-items:center;gap:6px}
-.dot{width:7px;height:7px;border-radius:50%;background:#ccc;display:inline-block}
+.dot{width:7px;height:7px;border-radius:50%;background:#ccc;display:inline-block;flex-shrink:0}
 .dot.ok{background:#27ae60}.dot.err{background:#e74c3c}.dot.syncing{background:#f39c12;animation:pulse 1s infinite}
 @keyframes pulse{0%,100%{opacity:1}50%{opacity:0.4}}
-.layout{display:grid;grid-template-columns:220px 1fr;min-height:calc(100vh - 52px)}
-.sidebar{background:#fff;border-right:1px solid #e5e5e3;padding:16px 0;position:sticky;top:52px;height:calc(100vh - 52px);overflow-y:auto}
-.sidebar-section{padding:0 12px;margin-bottom:20px}
-.sidebar-label{font-size:10px;font-weight:600;color:#aaa;letter-spacing:0.8px;text-transform:uppercase;padding:0 4px;margin-bottom:6px}
-.nav-item{display:flex;align-items:center;gap:8px;padding:7px 8px;border-radius:6px;cursor:pointer;font-size:13px;color:#555;margin-bottom:1px}
+.layout{display:grid;grid-template-columns:200px 1fr;min-height:calc(100vh - 50px)}
+.sidebar{background:#fff;border-right:1px solid #e5e5e3;padding:12px 0;position:sticky;top:50px;height:calc(100vh - 50px);overflow-y:auto}
+.sidebar-section{padding:0 10px;margin-bottom:16px}
+.sidebar-label{font-size:10px;font-weight:600;color:#bbb;letter-spacing:0.8px;text-transform:uppercase;padding:0 6px;margin-bottom:5px}
+.nav-item{display:flex;align-items:center;gap:8px;padding:7px 8px;border-radius:6px;cursor:pointer;font-size:13px;color:#555;margin-bottom:1px;transition:all 0.1s}
 .nav-item:hover{background:#f5f5f3;color:#1a1a1a}
 .nav-item.active{background:#1a1a1a;color:#fff}
-.nav-item .count{margin-left:auto;font-size:11px;background:rgba(0,0,0,0.08);padding:1px 6px;border-radius:10px}
-.nav-item.active .count{background:rgba(255,255,255,0.2)}
-.main{padding:24px}
+.nav-item .cnt{margin-left:auto;font-size:11px;background:rgba(0,0,0,0.07);padding:1px 7px;border-radius:10px;min-width:24px;text-align:center}
+.nav-item.active .cnt{background:rgba(255,255,255,0.18)}
+.nav-badge{font-size:9px;font-weight:700;padding:1px 5px;border-radius:3px;background:#e74c3c;color:#fff;margin-left:2px}
+.main{padding:20px 24px}
 .page{display:none}.page.active{display:block}
-.page-header{margin-bottom:20px}
-.page-title{font-size:20px;font-weight:600;letter-spacing:-0.3px}
-.page-sub{font-size:13px;color:#888;margin-top:3px}
-.stats-row{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:24px}
-.stat{background:#fff;border:1px solid #e5e5e3;border-radius:10px;padding:14px 16px}
-.stat-n{font-size:26px;font-weight:600;color:#1a1a1a;letter-spacing:-1px}
-.stat-l{font-size:12px;color:#888;margin-top:2px}
-.form-card{background:#fff;border:1px solid #e5e5e3;border-radius:10px;padding:20px;margin-bottom:20px}
-.form-card h3{font-size:13px;font-weight:600;color:#888;margin-bottom:14px}
-.type-toggle{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:16px}
-.type-btn{padding:9px;text-align:center;border-radius:8px;border:1.5px solid #e5e5e3;cursor:pointer;font-size:13px;font-weight:500;color:#888;background:#fff;transition:all 0.15s}
+.page-header{margin-bottom:18px}
+.page-title{font-size:18px;font-weight:600;letter-spacing:-0.3px}
+.page-sub{font-size:12px;color:#999;margin-top:3px}
+.stats-row{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:20px}
+.stat{background:#fff;border:1px solid #e5e5e3;border-radius:8px;padding:12px 14px}
+.stat-n{font-size:22px;font-weight:600;letter-spacing:-1px}
+.stat-l{font-size:11px;color:#999;margin-top:1px}
+.form-card{background:#fff;border:1px solid #e5e5e3;border-radius:10px;padding:16px 18px;margin-bottom:18px}
+.form-card h3{font-size:12px;font-weight:600;color:#aaa;margin-bottom:12px;text-transform:uppercase;letter-spacing:0.4px}
+.type-toggle{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:14px}
+.type-btn{padding:8px;text-align:center;border-radius:7px;border:1.5px solid #e5e5e3;cursor:pointer;font-size:13px;font-weight:500;color:#888;background:#fff;transition:all 0.12s}
 .type-btn.obj{border-color:#e74c3c;background:#fdf2f2;color:#c0392b}
 .type-btn.res{border-color:#27ae60;background:#f2fdf5;color:#1e8449}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
-.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-bottom:12px}
-.grid1{margin-bottom:12px}
-label{font-size:11px;color:#888;display:block;margin-bottom:4px;font-weight:500}
-input[type=text],select,textarea{width:100%;padding:8px 10px;border:1px solid #e5e5e3;border-radius:7px;font-size:13px;font-family:inherit;color:#1a1a1a;background:#fff;outline:none;transition:border-color 0.15s}
-input[type=text]:focus,select:focus,textarea:focus{border-color:#1a1a1a}
-textarea{min-height:60px;resize:vertical}
-.form-actions{display:flex;align-items:center;gap:12px;margin-top:4px}
-.btn{padding:8px 18px;border-radius:7px;font-size:13px;font-weight:500;cursor:pointer;border:1.5px solid transparent;transition:all 0.15s}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:10px}
+.grid4{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:10px;margin-bottom:10px}
+.grid1{margin-bottom:10px}
+label{font-size:11px;color:#999;display:block;margin-bottom:3px;font-weight:500}
+input[type=text],select,textarea{width:100%;padding:7px 9px;border:1px solid #e5e5e3;border-radius:6px;font-size:13px;font-family:inherit;color:#1a1a1a;background:#fff;outline:none;transition:border-color 0.12s}
+input[type=text]:focus,select:focus,textarea:focus{border-color:#aaa}
+textarea{min-height:56px;resize:vertical}
+.form-actions{display:flex;align-items:center;gap:10px;margin-top:6px}
+.btn{padding:7px 16px;border-radius:6px;font-size:13px;font-weight:500;cursor:pointer;border:1.5px solid transparent;transition:all 0.12s;display:inline-flex;align-items:center;gap:5px}
 .btn-dark{background:#1a1a1a;color:#fff;border-color:#1a1a1a}
 .btn-dark:hover{background:#333}
 .btn-ghost{background:#fff;color:#555;border-color:#e5e5e3}
-.btn-ghost:hover{background:#f5f5f3}
-.btn-red{background:#fdf2f2;color:#c0392b;border-color:#e5e5e3}
-.btn-red:hover{border-color:#c0392b}
-.toast{font-size:12px;color:#27ae60;display:none;align-items:center;gap:5px}
+.btn-ghost:hover{background:#f5f5f3;color:#1a1a1a}
+.btn-red{background:#fdf2f2;color:#c0392b;border-color:#e5e5e3;font-size:12px;padding:5px 10px}
+.btn-red:hover{border-color:#e74c3c}
+.btn-sm{font-size:12px;padding:4px 10px}
+.toast{font-size:12px;color:#27ae60;display:none;align-items:center;gap:4px}
 .toast.err{color:#e74c3c}
-.filter-bar{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px;align-items:center}
-.pill{padding:4px 12px;border-radius:20px;font-size:12px;cursor:pointer;border:1px solid #e5e5e3;background:#fff;color:#888;transition:all 0.12s}
+.filter-bar{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:14px;align-items:center}
+.pill{padding:3px 11px;border-radius:18px;font-size:12px;cursor:pointer;border:1px solid #e5e5e3;background:#fff;color:#888;transition:all 0.1s}
 .pill:hover{border-color:#bbb;color:#333}
 .pill.active{background:#1a1a1a;color:#fff;border-color:#1a1a1a}
-.divider{width:1px;height:16px;background:#e5e5e3;margin:0 4px}
-.card{background:#fff;border:1px solid #e5e5e3;border-radius:10px;padding:14px 16px;margin-bottom:8px;transition:border-color 0.15s}
+.divider-v{width:1px;height:14px;background:#e5e5e3;margin:0 3px}
+.card{background:#fff;border:1px solid #e5e5e3;border-radius:10px;padding:14px 16px;margin-bottom:8px;transition:border-color 0.12s;position:relative}
 .card:hover{border-color:#ccc}
-.card-head{display:flex;align-items:flex-start;gap:8px;margin-bottom:6px;flex-wrap:wrap}
-.badge{font-size:10px;font-weight:600;padding:2px 8px;border-radius:4px;white-space:nowrap;letter-spacing:0.2px}
+.card-head{display:flex;align-items:flex-start;gap:7px;margin-bottom:6px;flex-wrap:wrap}
+.badge{font-size:10px;font-weight:600;padding:2px 7px;border-radius:4px;white-space:nowrap;letter-spacing:0.2px}
 .b-obj{background:#fdf2f2;color:#c0392b}
 .b-res{background:#f2fdf5;color:#1e8449}
-.b-pair{background:#f0eeff;color:#6c3fa0;border:1px solid #d5c8f5}
+.b-kb{background:#fff8e6;color:#b7660a;border:1px solid #f5d98a}
+.b-pair{background:#f0eeff;color:#6c3fa0}
 .card-title{font-size:13px;font-weight:500;flex:1;min-width:0;word-break:break-word}
-.card-desc{font-size:12px;color:#666;margin-bottom:8px;line-height:1.6}
-.card-foot{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.meta-tag{font-size:11px;padding:2px 8px;border-radius:5px;background:#f5f5f3;color:#666}
-.ext-link{font-size:12px;color:#2980b9;display:flex;align-items:center;gap:3px}
-.card-date{font-size:11px;color:#bbb;margin-left:auto}
-.btn-del{font-size:11px;padding:3px 8px;border-radius:5px;cursor:pointer;border:1px solid #f5c6c6;background:#fdf2f2;color:#c0392b}
-.paired-box{background:#f8f4ff;border-radius:7px;padding:10px 12px;margin-top:8px}
-.paired-box-label{font-size:10px;font-weight:600;color:#6c3fa0;margin-bottom:4px;letter-spacing:0.3px;text-transform:uppercase}
-.paired-box-item{font-size:12px;color:#333;margin-bottom:2px}
-.obj-box{background:#fff8f0;border-radius:7px;padding:10px 12px;margin-top:8px}
-.obj-box-label{font-size:10px;font-weight:600;color:#c0392b;margin-bottom:4px;letter-spacing:0.3px;text-transform:uppercase}
-.empty{text-align:center;padding:48px 20px;color:#bbb}
-.empty p{font-size:13px}
-.settings-block{background:#fff;border:1px solid #e5e5e3;border-radius:10px;padding:18px 20px;margin-bottom:14px}
-.settings-block h3{font-size:13px;font-weight:600;margin-bottom:12px;color:#555}
-.setting-row{display:flex;align-items:center;gap:8px;margin-bottom:7px}
+.card-desc{font-size:12px;color:#666;margin-bottom:8px;line-height:1.6;white-space:pre-wrap}
+.card-foot{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.meta-tag{font-size:11px;padding:2px 7px;border-radius:4px;background:#f5f5f3;color:#777}
+.meta-author{font-size:11px;padding:2px 7px;border-radius:4px;background:#eef4ff;color:#2c5fa8;font-weight:500}
+.ext-link{font-size:12px;color:#2980b9;display:inline-flex;align-items:center;gap:2px}
+.card-date{font-size:11px;color:#ccc;margin-left:auto}
+.card-actions{display:flex;gap:5px;align-items:center;flex-wrap:wrap;margin-top:8px;padding-top:8px;border-top:1px solid #f0f0ee}
+.unpaired-label{font-size:11px;color:#e74c3c;font-weight:500;display:flex;align-items:center;gap:4px;margin-bottom:6px}
+.kb-card{background:#fff;border:1px solid #e5e5e3;border-radius:12px;margin-bottom:12px;overflow:hidden}
+.kb-card-header{background:#fffdf5;border-bottom:1px solid #f5e8c0;padding:12px 16px;display:flex;align-items:flex-start;gap:10px}
+.kb-obj-text{font-size:13px;font-weight:500;flex:1;line-height:1.5}
+.kb-obj-meta{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.kb-resources{padding:12px 16px}
+.kb-res-label{font-size:10px;font-weight:600;color:#aaa;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:8px}
+.kb-res-item{background:#f8fdf9;border:1px solid #d4edd8;border-radius:7px;padding:10px 12px;margin-bottom:6px}
+.kb-res-title{font-size:13px;font-weight:500;color:#1a1a1a;margin-bottom:3px}
+.kb-res-desc{font-size:12px;color:#555;line-height:1.5;margin-bottom:6px}
+.kb-res-foot{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.kb-actions{padding:10px 16px;border-top:1px solid #f0f0ee;background:#fafafa;display:flex;gap:7px;flex-wrap:wrap;align-items:center}
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.35);z-index:500;display:none;align-items:center;justify-content:center}
+.modal-overlay.open{display:flex}
+.modal{background:#fff;border-radius:12px;padding:24px;width:520px;max-width:95vw;max-height:90vh;overflow-y:auto;box-shadow:0 20px 60px rgba(0,0,0,0.15)}
+.modal h2{font-size:15px;font-weight:600;margin-bottom:16px}
+.modal-foot{display:flex;gap:8px;justify-content:flex-end;margin-top:16px;padding-top:16px;border-top:1px solid #f0f0ee}
+.share-block{background:#f5f5f3;border-radius:7px;padding:10px 12px;font-size:12px;line-height:1.7;white-space:pre-wrap;word-break:break-all;margin-bottom:10px;max-height:200px;overflow-y:auto;font-family:inherit}
+.settings-block{background:#fff;border:1px solid #e5e5e3;border-radius:10px;padding:16px 18px;margin-bottom:12px}
+.settings-block h3{font-size:12px;font-weight:600;margin-bottom:12px;color:#666;text-transform:uppercase;letter-spacing:0.4px}
+.setting-row{display:flex;align-items:center;gap:8px;margin-bottom:6px}
 .setting-row span{flex:1;font-size:13px}
-.add-row{display:flex;gap:8px;margin-top:10px}
+.add-row{display:flex;gap:8px;margin-top:8px}
 .add-row input{flex:1}
-.brief-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.brief-card{background:#fff;border:1px solid #e5e5e3;border-radius:10px;padding:16px 18px}
-.brief-card h3{font-size:12px;font-weight:600;color:#888;margin-bottom:12px;letter-spacing:0.3px;text-transform:uppercase}
-.brief-item{padding:8px 0;border-bottom:1px solid #f0f0ee}
+.brief-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.brief-card{background:#fff;border:1px solid #e5e5e3;border-radius:10px;padding:14px 16px}
+.brief-card h3{font-size:11px;font-weight:600;color:#aaa;margin-bottom:10px;text-transform:uppercase;letter-spacing:0.5px}
+.brief-item{padding:7px 0;border-bottom:1px solid #f0f0ee}
 .brief-item:last-child{border-bottom:none}
-.brief-cat{font-size:10px;font-weight:600;color:#aaa;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:3px}
+.brief-cat{font-size:10px;font-weight:600;color:#bbb;text-transform:uppercase;letter-spacing:0.4px;margin-bottom:2px}
 .brief-sug{font-size:12px;color:#333;line-height:1.5}
 .brief-meta{font-size:11px;color:#bbb;margin-top:2px}
-.loading{text-align:center;padding:48px;color:#aaa;font-size:13px}
-@media(max-width:680px){
+.empty{text-align:center;padding:40px 20px;color:#ccc}
+.empty p{font-size:13px;margin-top:6px}
+.loading-msg{text-align:center;padding:40px;color:#bbb;font-size:13px}
+@media(max-width:700px){
   .layout{grid-template-columns:1fr}
   .sidebar{display:none}
   .stats-row{grid-template-columns:repeat(2,1fr)}
-  .grid2,.grid3{grid-template-columns:1fr}
+  .grid2,.grid3,.grid4{grid-template-columns:1fr}
   .brief-grid{grid-template-columns:1fr}
 }
 </style>
 </head>
 <body>
-
 <div class="topbar">
-  <div class="logo">BADSI <span>●</span> Content Hub</div>
+  <div class="logo">BADSI <span>●</span> Hub</div>
   <div class="sync-status">
     <span class="dot syncing" id="sync-dot"></span>
     <span id="sync-text">Se încarcă...</span>
   </div>
 </div>
-
 <div class="layout">
   <div class="sidebar">
     <div class="sidebar-section">
       <div class="sidebar-label">Navigare</div>
-      <div class="nav-item active" onclick="showPage('inbox')">
-        <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 4h16v16H4z"/><path d="M4 12h4l3 3 3-3h6"/></svg>
-        Inbox
-        <span class="count" id="cnt-inbox">0</span>
+      <div class="nav-item active" onclick="showPage('inbox')" id="nav-inbox">
+        <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/><path d="M5.45 5.11L2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></svg>
+        Inbox <span class="cnt" id="cnt-inbox">0</span>
       </div>
-      <div class="nav-item" onclick="showPage('paired')">
-        <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
-        Împerecheri
-        <span class="count" id="cnt-paired">0</span>
+      <div class="nav-item" onclick="showPage('kb')" id="nav-kb">
+        <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+        Knowledge Base <span class="cnt" id="cnt-kb">0</span>
       </div>
-      <div class="nav-item" onclick="showPage('briefs')">
-        <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
-        Briefuri lunare
+      <div class="nav-item" onclick="showPage('briefs')" id="nav-briefs">
+        <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+        Briefuri
       </div>
     </div>
     <div class="sidebar-section">
-      <div class="sidebar-label">Filtre rapide</div>
+      <div class="sidebar-label">Linii business</div>
       <div id="sidebar-biz"></div>
     </div>
     <div class="sidebar-section">
-      <div class="nav-item" onclick="showPage('settings')">
-        <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+      <div class="nav-item" onclick="showPage('settings')" id="nav-settings">
+        <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
         Setări
       </div>
     </div>
   </div>
-
   <div class="main">
-
     <div id="page-inbox" class="page active">
       <div class="page-header">
         <div class="page-title">Inbox</div>
-        <div class="page-sub">Adaugă obiecții din CRM și resurse de răspuns. Toate intrările se salvează în Google Sheets.</div>
+        <div class="page-sub">Obiecții neprocesate și resurse neîmpereche. Când o obiecție primește o resursă, trece în Knowledge Base.</div>
       </div>
       <div class="stats-row" id="stats"></div>
       <div class="form-card">
         <h3>Intrare nouă</h3>
         <div class="type-toggle">
-          <button class="type-btn obj" id="tbtn-obj" onclick="setType('obiectie')">&#9651; Obiecție (din CRM)</button>
-          <button class="type-btn" id="tbtn-res" onclick="setType('resursa')">&#9650; Resursă (articol, doc, link)</button>
+          <button class="type-btn obj" id="tbtn-obj" onclick="setType('obiectie')">▲ Obiecție (CRM)</button>
+          <button class="type-btn" id="tbtn-res" onclick="setType('resursa')">▲ Resursă (articol / doc)</button>
         </div>
-        <div class="grid3">
-          <div><label>Linie de business</label><select id="inp-biz"></select></div>
+        <div class="grid4">
+          <div><label>Adăugat de</label><select id="inp-author"></select></div>
+          <div><label>Linie business</label><select id="inp-biz"></select></div>
           <div><label>Categorie</label><select id="inp-cat"></select></div>
           <div id="pair-wrap" style="display:none"><label>Împerecheaz-o cu obiecția</label><select id="inp-pair"><option value="">— fără împerechere —</option></select></div>
         </div>
@@ -173,34 +186,34 @@ textarea{min-height:60px;resize:vertical}
         <div class="grid1"><label>Descriere / context</label><textarea id="inp-desc" placeholder="Ce conține, de ce e relevant, ce obiecție acoperă..."></textarea></div>
         <div class="form-actions">
           <button class="btn btn-dark" onclick="addItem()">+ Adaugă</button>
-          <div class="toast" id="toast-ok">&#10003; Salvat în Sheets</div>
-          <div class="toast err" id="toast-err" id="toast-err">&#10007; <span id="toast-err-msg">Eroare la salvare</span></div>
+          <div class="toast" id="toast-ok">✓ Salvat</div>
+          <div class="toast err" id="toast-err">✗ <span id="toast-err-msg">Eroare</span></div>
         </div>
       </div>
       <div class="filter-bar" id="filter-bar"></div>
-      <div id="grid"><div class="loading">Se încarcă datele...</div></div>
+      <div id="grid"><div class="loading-msg">Se încarcă datele...</div></div>
     </div>
-
-    <div id="page-paired" class="page">
+    <div id="page-kb" class="page">
       <div class="page-header">
-        <div class="page-title">Împerecheri obiecție → resursă</div>
-        <div class="page-sub">Fiecare obiecție documentată cu resursele de răspuns asociate.</div>
+        <div class="page-title">Knowledge Base</div>
+        <div class="page-sub">Perechi complete obiecție → resursă. Gata de folosit de vânzători și content team.</div>
       </div>
-      <div id="paired-grid"></div>
+      <div class="filter-bar" id="kb-filter-bar"></div>
+      <div id="kb-grid"><div class="loading-msg">Se încarcă...</div></div>
     </div>
-
     <div id="page-briefs" class="page">
       <div class="page-header">
         <div class="page-title">Briefuri lunare</div>
-        <div class="page-sub">Generate automat din obiecțiile și resursele acumulate.</div>
+        <div class="page-sub">Generate din Knowledge Base — perechi validate.</div>
       </div>
       <div class="brief-grid" id="brief-grid"></div>
     </div>
-
     <div id="page-settings" class="page">
-      <div class="page-header">
-        <div class="page-title">Setări</div>
-        <div class="page-sub">Gestionează categoriile și liniile de business.</div>
+      <div class="page-header"><div class="page-title">Setări</div></div>
+      <div class="settings-block">
+        <h3>Membri echipă</h3>
+        <div id="members-list"></div>
+        <div class="add-row"><input type="text" id="new-member" placeholder="Nume nou..." /><button class="btn btn-dark" onclick="addMember()">Adaugă</button></div>
       </div>
       <div class="settings-block">
         <h3>Categorii obiecții / oportunități</h3>
@@ -213,280 +226,127 @@ textarea{min-height:60px;resize:vertical}
         <div class="add-row"><input type="text" id="new-biz" placeholder="Linie nouă..." /><button class="btn btn-dark" onclick="addBiz()">Adaugă</button></div>
       </div>
     </div>
-
   </div>
 </div>
-
+<div class="modal-overlay" id="edit-modal">
+  <div class="modal">
+    <h2>Editează intrarea</h2>
+    <div class="grid2">
+      <div><label>Adăugat de</label><select id="edit-author"></select></div>
+      <div><label>Linie business</label><select id="edit-biz"></select></div>
+    </div>
+    <div class="grid2">
+      <div><label>Categorie</label><select id="edit-cat"></select></div>
+      <div id="edit-pair-wrap"><label>Împerecheaz-o cu obiecția</label><select id="edit-pair"><option value="">— fără împerechere —</option></select></div>
+    </div>
+    <div class="grid1"><label>URL</label><input type="text" id="edit-url" /></div>
+    <div class="grid1"><label>Titlu</label><input type="text" id="edit-title" /></div>
+    <div class="grid1"><label>Descriere</label><textarea id="edit-desc" style="min-height:80px"></textarea></div>
+    <div class="modal-foot">
+      <button class="btn btn-ghost" onclick="closeModal('edit-modal')">Anulează</button>
+      <button class="btn btn-dark" onclick="saveEdit()">Salvează</button>
+    </div>
+  </div>
+</div>
+<div class="modal-overlay" id="share-modal">
+  <div class="modal">
+    <h2 id="share-modal-title">Distribuie perechea</h2>
+    <div style="margin-bottom:10px">
+      <div style="display:flex;gap:6px;margin-bottom:8px">
+        <button class="btn btn-ghost btn-sm" onclick="shareTab('link')" id="stab-link">🔗 Link</button>
+        <button class="btn btn-ghost btn-sm" onclick="shareTab('copy')" id="stab-copy">📋 Bloc text</button>
+      </div>
+      <div id="share-link-panel">
+        <div class="share-block" id="share-link-val"></div>
+        <button class="btn btn-dark btn-sm" onclick="copyShareLink()">Copiază linkul</button>
+      </div>
+      <div id="share-copy-panel" style="display:none">
+        <div class="share-block" id="share-copy-val"></div>
+        <button class="btn btn-dark btn-sm" onclick="copyShareBlock()">Copiază textul</button>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-ghost" onclick="closeModal('share-modal')">Închide</button>
+    </div>
+  </div>
+</div>
 <script>
 const GAS_URL = 'https://script.google.com/macros/s/AKfycbzAzvLLCq8sIZPOTSwpsRNz0-LlYCXsGKEcXipmV7xEm9Isk4t8XXcXCCS6-F_X1tYr/exec';
-const DEF_CATS = ['Rețea service','Siguranță baterie','Omologare RAR','Lansare model','Percepție brand chinezesc','Material intern BADSI','Altele'];
-const DEF_BIZ  = ['Comenzi EU','NON EU Imports','Nissan','eLCV'];
-
-let items = [], cats = [...DEF_CATS], bizLines = [...DEF_BIZ];
-let activeFilter = 'all', activeTypeFilter = 'all', entryType = 'obiectie';
-
-function setSyncStatus(state, msg) {
-  document.getElementById('sync-dot').className = 'dot ' + state;
-  document.getElementById('sync-text').textContent = msg;
+const DEF_CATS    = ['Rețea service','Siguranță baterie','Omologare RAR','Lansare model','Percepție brand chinezesc','Material intern BADSI','Altele'];
+const DEF_BIZ     = ['Comenzi EU','NON EU Imports','Nissan','eLCV'];
+const DEF_MEMBERS = ['Adi','Alberto','Andreea','Evelynn','Mihai','Paul','Silviana','Valentin','Vlad'];
+let items=[], cats=[...DEF_CATS], bizLines=[...DEF_BIZ], members=[...DEF_MEMBERS];
+let activeFilter='all', activeTypeFilter='all', kbFilter='all';
+let entryType='obiectie', editingId=null, shareObjId=null;
+function setSyncStatus(s,m){document.getElementById('sync-dot').className='dot '+s;document.getElementById('sync-text').textContent=m}
+async function api(action,payload){
+  if(action==='getAll'){const r=await fetch(GAS_URL+'?action=getAll&t='+Date.now());if(!r.ok)throw new Error('HTTP '+r.status);return r.json();}
+  const r=await fetch(GAS_URL,{method:'POST',body:JSON.stringify({action,...payload})});
+  if(!r.ok)throw new Error('HTTP '+r.status);
+  return r.json();
 }
-
-async function api(action, payload) {
-  if (action === 'getAll') {
-    const url = GAS_URL + '?action=getAll&t=' + Date.now();
-    const r = await fetch(url);
-    if (!r.ok) throw new Error('HTTP ' + r.status);
-    return r.json();
-  } else {
-    const r = await fetch(GAS_URL, {
-      method: 'POST',
-      body: JSON.stringify({ action, ...payload })
-    });
-    if (!r.ok) throw new Error('HTTP ' + r.status);
-    return r.json();
-  }
+async function loadAll(){
+  setSyncStatus('syncing','Se încarcă...');
+  try{
+    const data=await api('getAll');
+    const rows=(data.items||[]).slice(1).filter(r=>r[0]);
+    items=rows.map(r=>({id:String(r[0]||''),type:r[1]||'obiectie',biz:r[2]||'',cat:r[3]||'',url:r[4]||'',title:r[5]||'',desc:r[6]||'',pairId:r[7]||'',date:r[8]||'',author:r[9]||'',pairedResources:[]}));
+    items.forEach(item=>{if(item.pairId){const p=items.find(i=>i.id===item.pairId);if(p){p.pairedResources=p.pairedResources||[];p.pairedResources.push(item.id);}}});
+    const cfgRows=data.cfg||[];
+    cfgRows.forEach(r=>{if(!r[0])return;if(r[0]==='cats')try{const p=JSON.parse(r[1]);if(p.length)cats=p;}catch(e){}if(r[0]==='biz')try{const p=JSON.parse(r[1]);if(p.length)bizLines=p;}catch(e){}if(r[0]==='members')try{const p=JSON.parse(r[1]);if(p.length)members=p;}catch(e){}});
+    setSyncStatus('ok','Sincronizat');
+  }catch(e){setSyncStatus('err','Eroare conexiune');console.error(e);}
+  buildAll();handleAnchor();
 }
-
-async function loadAll() {
-  setSyncStatus('syncing', 'Se încarcă...');
-  try {
-    const data = await api('getAll');
-    const rows = (data.items || []).slice(1).filter(r => r[0]);
-    items = rows.map(r => ({
-      id: String(r[0]||''), type: r[1]||'obiectie', biz: r[2]||'',
-      cat: r[3]||'', url: r[4]||'', title: r[5]||'',
-      desc: r[6]||'', pairId: r[7]||'', date: r[8]||'',
-      pairedResources: []
-    }));
-    items.forEach(item => {
-      if (item.pairId) {
-        const parent = items.find(i => i.id === item.pairId);
-        if (parent) { parent.pairedResources = parent.pairedResources || []; parent.pairedResources.push(item.id); }
-      }
-    });
-    const cfgRows = data.cfg || [];
-    cfgRows.forEach(r => {
-      if (!r[0]) return;
-      if (r[0] === 'cats') try { const p = JSON.parse(r[1]); if(p.length) cats = p; } catch(e){}
-      if (r[0] === 'biz')  try { const p = JSON.parse(r[1]); if(p.length) bizLines = p; } catch(e){}
-    });
-    setSyncStatus('ok', 'Sincronizat');
-  } catch(e) {
-    setSyncStatus('err', 'Eroare conexiune');
-    console.error(e);
-  }
-  buildAll();
+function isPaired(item){if(item.type==='obiectie')return (item.pairedResources||[]).length>0;return !!item.pairId;}
+function inKB(item){return isPaired(item);}
+function buildPairSelect(selId){const ps=document.getElementById(selId);const current=ps.value;const objs=items.filter(i=>i.type==='obiectie');ps.innerHTML='<option value="">— fără împerechere —</option>'+objs.map(o=>`<option value="${o.id}">${(o.title||o.url||o.id).substring(0,55)}</option>`).join('');if(current)ps.value=current;}
+function buildMemberSelect(selId,current){const s=document.getElementById(selId);s.innerHTML=members.map(m=>`<option value="${m}">${m}</option>`).join('');if(current)s.value=current;}
+function buildCatSelect(selId,current){const s=document.getElementById(selId);s.innerHTML=cats.map(c=>`<option value="${c}">${c}</option>`).join('');if(current)s.value=current;}
+function buildBizSelect(selId,current){const s=document.getElementById(selId);s.innerHTML=bizLines.map(b=>`<option value="${b}">${b}</option>`).join('');if(current)s.value=current;}
+function setType(t){entryType=t;document.getElementById('tbtn-obj').className='type-btn'+(t==='obiectie'?' obj':'');document.getElementById('tbtn-res').className='type-btn'+(t==='resursa'?' res':'');document.getElementById('url-label').textContent=t==='obiectie'?'URL lead CRM':'URL resursă (link, articol, doc)';document.getElementById('pair-wrap').style.display=t==='resursa'?'block':'none';if(t==='resursa')buildPairSelect('inp-pair');}
+async function addItem(){
+  const url=document.getElementById('inp-url').value.trim();const title=document.getElementById('inp-title').value.trim();const desc=document.getElementById('inp-desc').value.trim();const cat=document.getElementById('inp-cat').value;const biz=document.getElementById('inp-biz').value;const pairId=document.getElementById('inp-pair').value||'';const author=document.getElementById('inp-author').value||'';
+  if(!url&&!title)return;
+  const item={id:String(Date.now()),type:entryType,biz,cat,url,title,desc,pairId,date:new Date().toLocaleDateString('ro-RO'),author,pairedResources:[]};
+  setSyncStatus('syncing','Se salvează...');
+  try{await api('addItem',item);items.unshift(item);if(pairId){const p=items.find(i=>i.id===pairId);if(p){p.pairedResources=p.pairedResources||[];p.pairedResources.push(item.id);}}setSyncStatus('ok','Salvat');showToast('toast-ok');document.getElementById('inp-url').value='';document.getElementById('inp-title').value='';document.getElementById('inp-desc').value='';buildAll();}
+  catch(e){setSyncStatus('err','Eroare');document.getElementById('toast-err-msg').textContent=e.message||'Eroare';showToast('toast-err');}
 }
-
-function setType(t) {
-  entryType = t;
-  document.getElementById('tbtn-obj').className = 'type-btn' + (t==='obiectie'?' obj':'');
-  document.getElementById('tbtn-res').className = 'type-btn' + (t==='resursa'?' res':'');
-  document.getElementById('url-label').textContent = t==='obiectie' ? 'URL lead CRM' : 'URL resursă (link, articol, doc)';
-  document.getElementById('pair-wrap').style.display = t==='resursa' ? 'block' : 'none';
-  if (t==='resursa') buildPairSelect();
-}
-
-function buildPairSelect() {
-  const ps = document.getElementById('inp-pair');
-  const objs = items.filter(i => i.type==='obiectie');
-  ps.innerHTML = '<option value="">— fără împerechere —</option>' +
-    objs.map(o => `<option value="${o.id}">${(o.title||o.url||o.id).substring(0,60)}</option>`).join('');
-}
-
-function buildSelects() {
-  document.getElementById('inp-cat').innerHTML = cats.map(c => `<option value="${c}">${c}</option>`).join('');
-  document.getElementById('inp-biz').innerHTML = bizLines.map(b => `<option value="${b}">${b}</option>`).join('');
-  buildPairSelect();
-}
-
-function buildSidebar() {
-  document.getElementById('sidebar-biz').innerHTML = bizLines.map(b =>
-    `<div class="nav-item" onclick="setFilterBiz(this,'${b.replace(/'/g,"\\'")}')">${b}<span class="count">${items.filter(i=>i.biz===b).length}</span></div>`
-  ).join('');
-  document.getElementById('cnt-inbox').textContent = items.length;
-  document.getElementById('cnt-paired').textContent = items.filter(i=>i.type==='resursa'&&i.pairId).length;
-}
-
-function buildFilterBar() {
-  document.getElementById('filter-bar').innerHTML = `
-    <span class="pill ${activeFilter==='all'?'active':''}" onclick="setF('all',this)">Toate</span>
-    ${bizLines.map(b=>`<span class="pill ${activeFilter===b?'active':''}" onclick="setF('${b.replace(/'/g,"\\'")}',this)">${b}</span>`).join('')}
-    <div class="divider"></div>
-    <span class="pill ${activeTypeFilter==='all'?'active':''}" onclick="setFT('all',this)">Obiecții + Resurse</span>
-    <span class="pill ${activeTypeFilter==='obiectie'?'active':''}" onclick="setFT('obiectie',this)">Obiecții</span>
-    <span class="pill ${activeTypeFilter==='resursa'?'active':''}" onclick="setFT('resursa',this)">Resurse</span>`;
-}
-
-function buildStats() {
-  const objs = items.filter(i=>i.type==='obiectie').length;
-  const res  = items.filter(i=>i.type==='resursa').length;
-  const pair = items.filter(i=>i.type==='resursa'&&i.pairId).length;
-  document.getElementById('stats').innerHTML = `
-    <div class="stat"><div class="stat-n">${items.length}</div><div class="stat-l">Total intrări</div></div>
-    <div class="stat"><div class="stat-n">${objs}</div><div class="stat-l">Obiecții</div></div>
-    <div class="stat"><div class="stat-n">${res}</div><div class="stat-l">Resurse</div></div>
-    <div class="stat"><div class="stat-n">${pair}</div><div class="stat-l">Împerecheri</div></div>`;
-}
-
-function buildGrid() {
-  const list = items.filter(i => {
-    if (activeFilter !== 'all' && i.biz !== activeFilter) return false;
-    if (activeTypeFilter !== 'all' && i.type !== activeTypeFilter) return false;
-    return true;
-  });
-  const g = document.getElementById('grid');
-  if (!list.length) { g.innerHTML = '<div class="empty"><p>Nicio intrare. Folosește formularul de mai sus.</p></div>'; return; }
-  g.innerHTML = list.map(item => {
-    const isObj = item.type === 'obiectie';
-    const res = (item.pairedResources||[]).map(rid=>items.find(i=>i.id===rid)).filter(Boolean);
-    const myPair = item.pairId ? items.find(i=>i.id===item.pairId) : null;
-    return `<div class="card">
-      <div class="card-head">
-        <span class="badge ${isObj?'b-obj':'b-res'}">${isObj?'OBIECȚIE':'RESURSĂ'}</span>
-        ${(res.length||myPair)?'<span class="badge b-pair">&#128279; Împerecheat</span>':''}
-        <span class="card-title">${item.title||item.url||'—'}</span>
-      </div>
-      ${item.desc?`<div class="card-desc">${item.desc}</div>`:''}
-      <div class="card-foot">
-        <span class="meta-tag">${item.biz}</span>
-        <span class="meta-tag">${item.cat}</span>
-        ${item.url&&item.url.startsWith('http')?`<a class="ext-link" href="${item.url}" target="_blank">&#8599; ${isObj?'CRM':'Link'}</a>`:''}
-        <span class="card-date">${item.date}</span>
-        <button class="btn-del" onclick="deleteItem('${item.id}')">Șterge</button>
-      </div>
-      ${res.length?`<div class="paired-box"><div class="paired-box-label">Resurse de răspuns</div>${res.map(r=>`<div class="paired-box-item">&#8594; ${r.title||r.url}</div>`).join('')}</div>`:''}
-      ${myPair?`<div class="obj-box"><div class="obj-box-label">Obiecție acoperită</div><div class="paired-box-item">&#8592; ${myPair.title||myPair.url}</div></div>`:''}
-    </div>`;
-  }).join('');
-}
-
-function buildPaired() {
-  const objs = items.filter(i=>i.type==='obiectie'&&(i.pairedResources||[]).length>0);
-  const pg = document.getElementById('paired-grid');
-  if (!objs.length) { pg.innerHTML = '<div class="empty"><p>Nicio împerechere încă. Adaugă o resursă și selecteaz-o cu obiecția corespunzătoare.</p></div>'; return; }
-  pg.innerHTML = objs.map(obj => {
-    const res = (obj.pairedResources||[]).map(rid=>items.find(i=>i.id===rid)).filter(Boolean);
-    return `<div class="card">
-      <div class="card-head"><span class="badge b-obj">OBIECȚIE</span><span class="card-title">${obj.title||obj.url}</span></div>
-      <div class="card-foot" style="margin-bottom:8px">
-        <span class="meta-tag">${obj.biz}</span><span class="meta-tag">${obj.cat}</span>
-        ${obj.url&&obj.url.startsWith('http')?`<a class="ext-link" href="${obj.url}" target="_blank">&#8599; CRM</a>`:''}
-      </div>
-      ${res.map(r=>`<div class="paired-box">
-        <div class="paired-box-label">Resursă de răspuns</div>
-        <div class="paired-box-item" style="font-weight:500">${r.title||r.url}</div>
-        ${r.desc?`<div style="font-size:11px;color:#888;margin-top:3px">${r.desc}</div>`:''}
-        ${r.url&&r.url.startsWith('http')?`<a class="ext-link" href="${r.url}" target="_blank" style="margin-top:5px;display:inline-flex">&#8599; Deschide</a>`:''}
-      </div>`).join('')}
-    </div>`;
-  }).join('');
-}
-
-function buildBriefs() {
-  const byCat = {};
-  cats.forEach(c => {
-    const co = items.filter(i=>i.type==='obiectie'&&i.cat===c).length;
-    const cr = items.filter(i=>i.type==='resursa'&&i.cat===c).length;
-    if (co+cr>0) byCat[c] = {objs:co,res:cr};
-  });
-  const bg = document.getElementById('brief-grid');
-  if (!Object.keys(byCat).length) { bg.innerHTML = '<div class="empty" style="grid-column:1/-1"><p>Adaugă obiecții și resurse pentru a genera briefurile.</p></div>'; return; }
-  bg.innerHTML = `
-    <div class="brief-card"><h3>Brief SEO — luna curentă</h3>
-      ${Object.entries(byCat).map(([c,v])=>`<div class="brief-item">
-        <div class="brief-cat">${c}</div>
-        <div class="brief-sug">Articol blog: adresează obiecția "${c}" cu ${v.res} resursă${v.res!==1?'e':''} documentată</div>
-        <div class="brief-meta">${v.objs} obiecție${v.objs!==1?'i':''} · ${v.res} resursă${v.res!==1?'e':''}</div>
-      </div>`).join('')}
-    </div>
-    <div class="brief-card"><h3>Brief Social Media — luna curentă</h3>
-      ${Object.entries(byCat).map(([c,v])=>`<div class="brief-item">
-        <div class="brief-cat">${c}</div>
-        <div class="brief-sug">Post / Reel: răspuns vizual la obiecția "${c}"</div>
-        <div class="brief-meta">${v.objs} obiecție${v.objs!==1?'i':''} · ${v.res} resursă${v.res!==1?'e':''}</div>
-      </div>`).join('')}
-    </div>`;
-}
-
-function buildSettingsLists() {
-  document.getElementById('cats-list').innerHTML = cats.map((c,i)=>`<div class="setting-row"><span>${c}</span><button class="btn btn-red" onclick="removeCat(${i})">Șterge</button></div>`).join('');
-  document.getElementById('biz-list').innerHTML = bizLines.map((b,i)=>`<div class="setting-row"><span>${b}</span><button class="btn btn-red" onclick="removeBiz(${i})">Șterge</button></div>`).join('');
-}
-
-function buildAll() {
-  buildSelects(); buildSidebar(); buildFilterBar(); buildStats(); buildGrid(); buildPaired(); buildBriefs(); buildSettingsLists();
-}
-
-async function addItem() {
-  const url   = document.getElementById('inp-url').value.trim();
-  const title = document.getElementById('inp-title').value.trim();
-  const desc  = document.getElementById('inp-desc').value.trim();
-  const cat   = document.getElementById('inp-cat').value;
-  const biz   = document.getElementById('inp-biz').value;
-  const pairId = document.getElementById('inp-pair').value || '';
-  if (!url && !title) return;
-  const item = { id: String(Date.now()), type: entryType, biz, cat, url, title, desc, pairId, date: new Date().toLocaleDateString('ro-RO'), pairedResources: [] };
-  setSyncStatus('syncing', 'Se salvează...');
-  try {
-    await api('addItem', item);
-    items.unshift(item);
-    if (pairId) {
-      const p = items.find(i => i.id === pairId);
-      if (p) { p.pairedResources = p.pairedResources||[]; p.pairedResources.push(item.id); }
-    }
-    setSyncStatus('ok', 'Salvat');
-    const tok = document.getElementById('toast-ok'); tok.style.display='flex'; setTimeout(()=>tok.style.display='none',2500);
-    document.getElementById('inp-url').value='';
-    document.getElementById('inp-title').value='';
-    document.getElementById('inp-desc').value='';
-    buildAll();
-  } catch(e) {
-    setSyncStatus('err', 'Eroare la salvare');
-    document.getElementById('toast-err-msg').textContent = e.message || 'Eroare la salvare';
-    const te = document.getElementById('toast-err'); te.style.display='flex'; setTimeout(()=>te.style.display='none',4000);
-  }
-}
-
-async function deleteItem(id) {
-  if (!confirm('Ștergi această intrare din Sheets?')) return;
-  setSyncStatus('syncing', 'Se șterge...');
-  try {
-    await api('deleteItem', {id});
-    items = items.filter(i => i.id !== String(id));
-    items.forEach(i => { if(i.pairedResources) i.pairedResources = i.pairedResources.filter(r=>r!==String(id)); });
-    setSyncStatus('ok', 'Șters');
-    buildAll();
-  } catch(e) { setSyncStatus('err', 'Eroare la ștergere'); }
-}
-
-async function addCat() {
-  const v = document.getElementById('new-cat').value.trim(); if(!v) return;
-  cats.push(v); document.getElementById('new-cat').value='';
-  await api('saveConfig', {cats, biz: bizLines});
-  buildAll();
-}
-async function removeCat(i) { cats.splice(i,1); await api('saveConfig',{cats,biz:bizLines}); buildAll(); }
-async function addBiz() {
-  const v = document.getElementById('new-biz').value.trim(); if(!v) return;
-  bizLines.push(v); document.getElementById('new-biz').value='';
-  await api('saveConfig', {cats, biz: bizLines});
-  buildAll();
-}
-async function removeBiz(i) { bizLines.splice(i,1); await api('saveConfig',{cats,biz:bizLines}); buildAll(); }
-
-function setF(f,el) { activeFilter=f; buildFilterBar(); buildGrid(); }
-function setFT(f,el) { activeTypeFilter=f; buildFilterBar(); buildGrid(); }
-function setFilterBiz(el,b) { activeFilter=b; showPage('inbox'); }
-
-function showPage(p) {
-  document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));
-  document.querySelectorAll('.nav-item').forEach(x=>x.classList.remove('active'));
-  document.getElementById('page-'+p).classList.add('active');
-  document.querySelectorAll('.nav-item').forEach(n=>{
-    if(n.getAttribute('onclick')&&n.getAttribute('onclick').includes("'"+p+"'")) n.classList.add('active');
-  });
-}
-
+function showToast(id){const el=document.getElementById(id);el.style.display='flex';setTimeout(()=>el.style.display='none',2500);}
+async function deleteItem(id){if(!confirm('Ștergi această intrare din Sheets?'))return;setSyncStatus('syncing','Se șterge...');try{await api('deleteItem',{id});items=items.filter(i=>i.id!==String(id));items.forEach(i=>{if(i.pairedResources)i.pairedResources=i.pairedResources.filter(r=>r!==String(id));});setSyncStatus('ok','Șters');buildAll();}catch(e){setSyncStatus('err','Eroare la ștergere');}}
+function openEdit(id){const item=items.find(i=>i.id===String(id));if(!item)return;editingId=String(id);buildMemberSelect('edit-author',item.author);buildBizSelect('edit-biz',item.biz);buildCatSelect('edit-cat',item.cat);buildPairSelect('edit-pair');document.getElementById('edit-pair-wrap').style.display=item.type==='resursa'?'block':'none';document.getElementById('edit-pair').value=item.pairId||'';document.getElementById('edit-url').value=item.url||'';document.getElementById('edit-title').value=item.title||'';document.getElementById('edit-desc').value=item.desc||'';document.getElementById('edit-modal').classList.add('open');}
+async function saveEdit(){const item=items.find(i=>i.id===editingId);if(!item)return;const oldPairId=item.pairId;item.author=document.getElementById('edit-author').value;item.biz=document.getElementById('edit-biz').value;item.cat=document.getElementById('edit-cat').value;item.pairId=item.type==='resursa'?document.getElementById('edit-pair').value:'';item.url=document.getElementById('edit-url').value.trim();item.title=document.getElementById('edit-title').value.trim();item.desc=document.getElementById('edit-desc').value.trim();if(oldPairId&&oldPairId!==item.pairId){const oldParent=items.find(i=>i.id===oldPairId);if(oldParent)oldParent.pairedResources=(oldParent.pairedResources||[]).filter(r=>r!==item.id);}if(item.pairId){const newParent=items.find(i=>i.id===item.pairId);if(newParent){newParent.pairedResources=newParent.pairedResources||[];if(!newParent.pairedResources.includes(item.id))newParent.pairedResources.push(item.id);}}setSyncStatus('syncing','Se salvează...');try{await api('updateItem',item);setSyncStatus('ok','Salvat');closeModal('edit-modal');buildAll();}catch(e){setSyncStatus('err','Eroare la editare');}}
+function openShare(objId){shareObjId=String(objId);const obj=items.find(i=>i.id===shareObjId);if(!obj)return;const res=(obj.pairedResources||[]).map(rid=>items.find(i=>i.id===rid)).filter(Boolean);document.getElementById('share-modal-title').textContent='Distribuie: '+((obj.title||obj.url||'').substring(0,40));const pageUrl=window.location.href.split('#')[0]+'#kb-'+objId;document.getElementById('share-link-val').textContent=pageUrl;let block='OBIECȚIE: '+(obj.title||obj.url)+'\n';block+='Categorie: '+obj.cat+' | '+obj.biz+'\n';if(obj.desc)block+='Context: '+obj.desc+'\n';block+='\n';res.forEach((r,i)=>{block+='RĂSPUNS '+(i+1)+': '+(r.title||r.url)+'\n';if(r.desc)block+=r.desc+'\n';if(r.url)block+='Sursă: '+r.url+'\n';if(i<res.length-1)block+='\n';});document.getElementById('share-copy-val').textContent=block;shareTab('link');document.getElementById('share-modal').classList.add('open');}
+function shareTab(t){document.getElementById('share-link-panel').style.display=t==='link'?'block':'none';document.getElementById('share-copy-panel').style.display=t==='copy'?'block':'none';document.getElementById('stab-link').className='btn btn-'+(t==='link'?'dark':'ghost')+' btn-sm';document.getElementById('stab-copy').className='btn btn-'+(t==='copy'?'dark':'ghost')+' btn-sm';}
+function copyShareLink(){navigator.clipboard.writeText(document.getElementById('share-link-val').textContent).then(()=>alert('Link copiat!'));}
+function copyShareBlock(){navigator.clipboard.writeText(document.getElementById('share-copy-val').textContent).then(()=>alert('Text copiat!'));}
+function handleAnchor(){const h=window.location.hash;if(h&&h.startsWith('#kb-')){showPage('kb');setTimeout(()=>{const el=document.getElementById(h.substring(1));if(el)el.scrollIntoView({behavior:'smooth',block:'start'});},300);}}
+function closeModal(id){document.getElementById(id).classList.remove('open');}
+document.querySelectorAll('.modal-overlay').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)closeModal(m.id);}));
+function buildAll(){buildSelects();buildSidebar();buildStats();buildFilterBar();buildGrid();buildKBFilterBar();buildKBGrid();buildBriefs();buildSettingsLists();updateNavCounts();}
+function buildSelects(){buildMemberSelect('inp-author','');buildBizSelect('inp-biz','');buildCatSelect('inp-cat','');buildPairSelect('inp-pair');}
+function updateNavCounts(){const inbox=items.filter(i=>!inKB(i)).length;const kb=items.filter(i=>i.type==='obiectie'&&inKB(i)).length;document.getElementById('cnt-inbox').textContent=inbox;document.getElementById('cnt-kb').textContent=kb;}
+function buildSidebar(){document.getElementById('sidebar-biz').innerHTML=bizLines.map(b=>`<div class="nav-item" onclick="setSidebarBiz('${b.replace(/'/g,"\\'")}')">${b}<span class="cnt">${items.filter(i=>i.biz===b).length}</span></div>`).join('');}
+function buildStats(){const objs=items.filter(i=>i.type==='obiectie').length;const res=items.filter(i=>i.type==='resursa').length;const kbCount=items.filter(i=>i.type==='obiectie'&&inKB(i)).length;const inboxCount=items.filter(i=>!inKB(i)).length;document.getElementById('stats').innerHTML=`<div class="stat"><div class="stat-n">${inboxCount}</div><div class="stat-l">În Inbox</div></div><div class="stat"><div class="stat-n">${kbCount}</div><div class="stat-l">În Knowledge Base</div></div><div class="stat"><div class="stat-n">${objs}</div><div class="stat-l">Obiecții totale</div></div><div class="stat"><div class="stat-n">${res}</div><div class="stat-l">Resurse totale</div></div>`;}
+function buildFilterBar(){document.getElementById('filter-bar').innerHTML=`<span class="pill ${activeFilter==='all'?'active':''}" onclick="setF('all',this)">Toate</span>${bizLines.map(b=>`<span class="pill ${activeFilter===b?'active':''}" onclick="setF('${b.replace(/'/g,"\\'")}',this)">${b}</span>`).join('')}<div class="divider-v"></div><span class="pill ${activeTypeFilter==='all'?'active':''}" onclick="setFT('all',this)">Obiecții + Resurse</span><span class="pill ${activeTypeFilter==='obiectie'?'active':''}" onclick="setFT('obiectie',this)">Obiecții</span><span class="pill ${activeTypeFilter==='resursa'?'active':''}" onclick="setFT('resursa',this)">Resurse</span>`;}
+function buildGrid(){const list=items.filter(i=>{if(inKB(i))return false;if(activeFilter!=='all'&&i.biz!==activeFilter)return false;if(activeTypeFilter!=='all'&&i.type!==activeTypeFilter)return false;return true;});const g=document.getElementById('grid');if(!list.length){g.innerHTML='<div class="empty"><p>Inbox gol. Adaugă o obiecție sau toate sunt în Knowledge Base.</p></div>';return;}g.innerHTML=list.map(item=>{const isObj=item.type==='obiectie';return `<div class="card"><div class="card-head"><span class="badge ${isObj?'b-obj':'b-res'}">${isObj?'OBIECȚIE':'RESURSĂ'}</span><span class="card-title">${item.title||item.url||'—'}</span></div>${item.desc?`<div class="card-desc">${item.desc}</div>`:''}<div class="card-foot">${item.author?`<span class="meta-author">${item.author}</span>`:''}<span class="meta-tag">${item.biz}</span><span class="meta-tag">${item.cat}</span>${item.url&&item.url.startsWith('http')?`<a class="ext-link" href="${item.url}" target="_blank">↗ ${isObj?'CRM':'Link'}</a>`:''}<span class="card-date">${item.date}</span></div><div class="card-actions"><button class="btn btn-ghost btn-sm" onclick="openEdit('${item.id}')">✏ Editează</button><button class="btn btn-red" onclick="deleteItem('${item.id}')">Șterge</button>${isObj?`<span style="font-size:11px;color:#e74c3c;margin-left:4px">⚠ Fără resursă — adaugă una pentru a intra în KB</span>`:''}</div></div>`;}).join('');}
+function buildKBFilterBar(){document.getElementById('kb-filter-bar').innerHTML=`<span class="pill ${kbFilter==='all'?'active':''}" onclick="setKBF('all',this)">Toate</span>${bizLines.map(b=>`<span class="pill ${kbFilter===b?'active':''}" onclick="setKBF('${b.replace(/'/g,"\\'")}',this)">${b}</span>`).join('')}<div class="divider-v"></div>${cats.filter(c=>items.some(i=>i.type==='obiectie'&&inKB(i)&&i.cat===c)).map(c=>`<span class="pill ${kbFilter===c?'active':''}" onclick="setKBF('${c.replace(/'/g,"\\'")}',this)">${c}</span>`).join('')}`;}
+function buildKBGrid(){const objs=items.filter(i=>{if(i.type!=='obiectie')return false;if(!inKB(i))return false;if(kbFilter!=='all'&&i.biz!==kbFilter&&i.cat!==kbFilter)return false;return true;});const g=document.getElementById('kb-grid');if(!objs.length){g.innerHTML='<div class="empty"><p>Knowledge Base gol. Împerecheaz-o obiecție cu o resursă din Inbox.</p></div>';return;}g.innerHTML=objs.map(obj=>{const res=(obj.pairedResources||[]).map(rid=>items.find(i=>i.id===rid)).filter(Boolean);return `<div class="kb-card" id="kb-${obj.id}"><div class="kb-card-header"><div style="flex:1"><div style="display:flex;align-items:center;gap:6px;margin-bottom:5px"><span class="badge b-obj">OBIECȚIE</span><span class="badge b-kb">KB</span></div><div class="kb-obj-text">${obj.title||obj.url||'—'}</div>${obj.desc?`<div style="font-size:12px;color:#888;margin-top:4px;line-height:1.5">${obj.desc}</div>`:''}<div class="kb-obj-meta">${obj.author?`<span class="meta-author">${obj.author}</span>`:''}<span class="meta-tag">${obj.biz}</span><span class="meta-tag">${obj.cat}</span>${obj.url&&obj.url.startsWith('http')?`<a class="ext-link" href="${obj.url}" target="_blank">↗ CRM</a>`:''}<span style="font-size:11px;color:#ccc">${obj.date}</span></div></div></div><div class="kb-resources"><div class="kb-res-label">Resurse de răspuns (${res.length})</div>${res.map(r=>`<div class="kb-res-item"><div class="kb-res-title">${r.title||r.url||'—'}</div>${r.desc?`<div class="kb-res-desc">${r.desc}</div>`:''}<div class="kb-res-foot">${r.author?`<span class="meta-author">${r.author}</span>`:''} ${r.url&&r.url.startsWith('http')?`<a class="ext-link" href="${r.url}" target="_blank">↗ Link</a>`:''}<button class="btn btn-ghost btn-sm" onclick="openEdit('${r.id}')">✏</button></div></div>`).join('')}</div><div class="kb-actions"><button class="btn btn-ghost btn-sm" onclick="openEdit('${obj.id}')">✏ Editează obiecția</button><button class="btn btn-dark btn-sm" onclick="openShare('${obj.id}')">↗ Distribuie</button><button class="btn btn-red" onclick="deleteItem('${obj.id}')">Șterge</button></div></div>`;}).join('');}
+function buildBriefs(){const byCat={};cats.forEach(c=>{const co=items.filter(i=>i.type==='obiectie'&&inKB(i)&&i.cat===c).length;const cr=items.filter(i=>i.type==='resursa'&&i.pairId&&i.cat===c).length;if(co+cr>0)byCat[c]={objs:co,res:cr};});const bg=document.getElementById('brief-grid');if(!Object.keys(byCat).length){bg.innerHTML='<div class="empty" style="grid-column:1/-1"><p>Adaugă perechi în Knowledge Base pentru a genera briefurile.</p></div>';return;}bg.innerHTML=`<div class="brief-card"><h3>Brief SEO</h3>${Object.entries(byCat).map(([c,v])=>`<div class="brief-item"><div class="brief-cat">${c}</div><div class="brief-sug">Articol blog: adresează obiecția „${c}" cu ${v.res} resursă${v.res!==1?'e':''} documentată</div><div class="brief-meta">${v.objs} obiecție${v.objs!==1?'i':''} · ${v.res} resursă${v.res!==1?'e':''}</div></div>`).join('')}</div><div class="brief-card"><h3>Brief Social Media</h3>${Object.entries(byCat).map(([c,v])=>`<div class="brief-item"><div class="brief-cat">${c}</div><div class="brief-sug">Post / Reel: răspuns vizual la obiecția „${c}"</div><div class="brief-meta">${v.objs} obiecție${v.objs!==1?'i':''} · ${v.res} resursă${v.res!==1?'e':''}</div></div>`).join('')}</div>`;}
+function buildSettingsLists(){document.getElementById('members-list').innerHTML=members.map((m,i)=>`<div class="setting-row"><span>${m}</span><button class="btn btn-red" onclick="removeMember(${i})">Șterge</button></div>`).join('');document.getElementById('cats-list').innerHTML=cats.map((c,i)=>`<div class="setting-row"><span>${c}</span><button class="btn btn-red" onclick="removeCat(${i})">Șterge</button></div>`).join('');document.getElementById('biz-list').innerHTML=bizLines.map((b,i)=>`<div class="setting-row"><span>${b}</span><button class="btn btn-red" onclick="removeBiz(${i})">Șterge</button></div>`).join('');}
+function setF(f){activeFilter=f;buildFilterBar();buildGrid();}
+function setFT(f){activeTypeFilter=f;buildFilterBar();buildGrid();}
+function setKBF(f){kbFilter=f;buildKBFilterBar();buildKBGrid();}
+function setSidebarBiz(b){activeFilter=b;showPage('inbox');}
+async function saveConfig(){await api('saveConfig',{cats,biz:bizLines,members});}
+async function addMember(){const v=document.getElementById('new-member').value.trim();if(!v)return;members.push(v);members.sort();document.getElementById('new-member').value='';await saveConfig();buildAll();}
+async function removeMember(i){members.splice(i,1);await saveConfig();buildAll();}
+async function addCat(){const v=document.getElementById('new-cat').value.trim();if(!v)return;cats.push(v);document.getElementById('new-cat').value='';await saveConfig();buildAll();}
+async function removeCat(i){cats.splice(i,1);await saveConfig();buildAll();}
+async function addBiz(){const v=document.getElementById('new-biz').value.trim();if(!v)return;bizLines.push(v);document.getElementById('new-biz').value='';await saveConfig();buildAll();}
+async function removeBiz(i){bizLines.splice(i,1);await saveConfig();buildAll();}
+function showPage(p){document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));document.querySelectorAll('.nav-item').forEach(x=>x.classList.remove('active'));document.getElementById('page-'+p).classList.add('active');document.getElementById('nav-'+p)&&document.getElementById('nav-'+p).classList.add('active');}
 loadAll();
 </script>
 </body>
